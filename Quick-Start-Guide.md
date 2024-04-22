@@ -118,6 +118,6 @@ To read upon what you just did, please read the [Quickstart Guide - Follow-up](h
 
 # A sample project
 
-Aplib comes in two-fold: the project itself, and a Unity demo game. The demo acts as a sample on how to implement aplib in your Unity game. The demo can be found in our [aplib.net-demo](https://github.com/team-zomsa/aplib.net-demo) repository. It also provides an implementation of the framework into Unity. You can use this game to test the functionality of the agent, or use it as a practice environment to write and run your own aplib tests.
+Aplib comes in twofold: the project itself, and a Unity demo game. The demo acts as a sample on how to implement aplib in your Unity game. The demo can be found in our [aplib.net-demo](https://github.com/team-zomsa/aplib.net-demo) repository. It also provides an implementation of the framework into Unity. You can use this game to test the functionality of the agent, or use it as a practice environment to write and run your own aplib tests.
 
 If you would like to delve into the demo game, please refer to the [Quickstart Guide - Follow-up](https://github.com/team-zomsa/aplib.net/wiki/Quick-Start-Guide-%E2%80%90-Follow%E2%80%90Up) and the demo repository.

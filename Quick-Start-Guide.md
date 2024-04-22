@@ -1,11 +1,15 @@
 # How to define your first aplib test
 
+First, we set up a Unity scene that we can use for writing an aplib test.
+1. Create a test scene called `FirstTestScene`. Add this scene to the build settings (ctrl+shift+b > Add open scene).
+2. Add a `Player` GameObject and a `Target` GameObject to your scene. There are no specific requirements for these GameObjects, but they should be named this exact way for the playtest we are about to write!
+
+Now we set up a test assembly and our first test script!
+
 1. Within Unity, import [our NuGet package](https://www.nuget.org/packages/Aplib.Core) if you have not done so already. For more information on how to do so, please see the installation section in the [README in the Aplib.Net repository](https://github.com/team-zomsa/aplib.net).
-2. In preparation of our test, add a `Player` and a `Target` object. What type of object does not matter, as long as both are named this exact way.
-3. In your Unity project, right-click the Asset folder and select Create > Testing > Test Assembly Folder.
-4. Then, open the Unity Test Runner window in Window > General, and open the play-mode tests. Click on the big button asking you to create a new assembly for the tests. Click this, and you should now be able to create new tests.
-5. To create a new test, right-click on the tests folder you just created, and click on Create > Testing > Test-script. Now, this will import a test template. We will adjust this template.
-6. Replace the contents of the file, with the following:
+2. Then, open the Unity Test Runner window (Window > General > Test Runner), and open the Play Mode tests. Click on the big button asking you to create a new assembly for the tests. You should now be able to create new tests!
+3. To create a new test, right-click on the tests folder you just created, and click on Create > Testing > Test-script. Now, this will import a test template. We will adjust this template.
+4. Replace the contents of the test script we just created with the following:
 
 ```csharp
 using Aplib;

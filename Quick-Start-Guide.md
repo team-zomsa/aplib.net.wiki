@@ -1,21 +1,21 @@
 # How to define your first aplib test
 
 First, we set up a Unity scene that we can use for writing an aplib test.
-1. Create a test scene called `FirstTestScene`. Add this scene to the build settings (ctrl+shift+b > Add open scene).
-2. Add a `Player` GameObject and a `Target` GameObject to your scene. There are no specific requirements for these GameObjects, but they should be named this exact way for the playtest we are about to write!
+
+1. Create a test scene called `FirstTestScene`. Add this scene to the build settings, by pressing ctrl+shift+b (on Windows), or by going to File → Build Settings, then press ‘Add Open Scenes’, once added, you can close the build settings window.
+2. Add a `Player` GameObject and a `Target` GameObject to your scene. Make sure you add these as objects you can see. For example, create a cube as the `Player` object and a sphere as the `Target` object. Then move them away from each other, but make sure they stay visible within the camera view for the best result.
 
 Now we set up a test assembly and our first test script!
 
-1. Within Unity, import [our NuGet package](https://www.nuget.org/packages/Aplib.Core) if you have not done so already. For more information on how to do so, please see the installation section in the [README in the Aplib.Net repository](https://github.com/team-zomsa/aplib.net).
-2. Then, open the Unity Test Runner window (Window > General > Test Runner), and open the Play Mode tests. Click on the big button asking you to create a new assembly for the tests. You should now be able to create new tests!
-3. To create a new test, right-click on the tests folder you just created, and click on Create > Testing > Test-script. Now, this will import a test template. We will adjust this template.
+1. Head to [the repository of our Unity Package for aplib](https://github.com/team-zomsa/Aplib-Unity-Package) and follow the instructions there to install aplib.net within your Unity project, if you have not done so yet.
+2. Then, open the Unity Test Runner window (Window > General > Test Runner), and open the PlayMode tests tab. Click on the big button asking you to create a new assembly folder for the tests.
+3. To create a new test, right-click on the tests folder you just created, and click on Create > Testing > Test-script. Now, this will import a test template. We will adjust this template. You can also create a new test script by opening the tests folder and rightclicking outside the asmdef file and creating a test script, or by clicking the plus button.
 4. Replace the contents of the test script we just created with the following:
 
 ```csharp
-using Aplib;
 using Aplib.Core;
-using Aplib.Core.Belief;
-using Aplib.Core.Desire;
+using Aplib.Core.Belief.Beliefs;
+using Aplib.Core.Belief.BeliefSets;
 using Aplib.Core.Desire.Goals;
 using Aplib.Core.Intent.Actions;
 using Aplib.Core.Intent.Tactics;
@@ -24,6 +24,10 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using Aplib.Core.Desire.GoalStructures;
+using Aplib.Core.Desire.DesireSets;
+using Aplib.Core.Agents;
+using Aplib.Integrations.Unity;
 
 namespace Tests.AplibTests
 {
@@ -85,7 +89,7 @@ namespace Tests.AplibTests
 
 ```
 
-You now defined your first test! However, the BeliefSet of this test is still missing. To bridge the gap between aplib and your Unity scene, add its BeliefSet above your test:
+You now defined your first test! However, the BeliefSet of this test is still missing. To bridge the gap between aplib and your Unity scene, add its BeliefSet above your test class:
 
 ```csharp
 public class MyFirstBeliefSet : BeliefSet
@@ -101,9 +105,10 @@ public class MyFirstBeliefSet : BeliefSet
     public readonly Belief<Transform, Vector3> TargetPosition =
         new(GameObject.Find("Target").transform, x => x.position);
 }
+
 ```
 
-Lastly, to prepare this test, add this final piece of code:
+Lastly, to prepare this test, add this final piece of code within your test class:
 
 ```csharp
 [SetUp]
@@ -112,9 +117,10 @@ public void SetUp()
     Debug.Log("Starting test MyFirstAplibTest");
     SceneManager.LoadScene("FirstTestScene");
 }
+
 ```
 
-And you are done! You can now run the test in the test runner window you opened earlier, and it should succeed.
+And you are done! You can now run the test in the test runner window you opened earlier, and it should succeed. If it does not succeed, make sure you have not forgotten the BeliefSet and SetUp, and also make sure you added the scene to the build settings!
 
 ## What you just did
 

@@ -43,7 +43,7 @@ Before we write our first aplib test, we set up a Unity scene that we can run th
 
 1. Create a scene called `FirstTestScene`.
 2. Open `FirstTestScene`.
-3. Click `File → Build Settings` (or press ctrl + shift + b) to open the build settings of your project.
+3. Click `File → Build Settings` to open the build settings of your project.
 4. Click `Add Open Scenes` to add your scene to the build settings.
 
 ### 3. Set up the scene

@@ -1,16 +1,62 @@
-# How to define your first aplib test
+# Let's get started!
 
-First, we set up a Unity scene that we can use for writing an aplib test.
+In this Quickstart Guide, you will learn how to create your first **_aplib test_** in Unity. You can also use it to learn aplib in general.
 
-1. Create a test scene called `FirstTestScene`. Add this scene to the build settings, by pressing ctrl+shift+b (on Windows), or by going to File → Build Settings, then press ‘Add Open Scenes’, once added, you can close the build settings window.
-2. Add a `Player` GameObject and a `Target` GameObject to your scene. Make sure you add these as objects you can see. For example, create a cube as the `Player` object and a sphere as the `Target` object. Then move them away from each other, but make sure they stay visible within the camera view for the best result.
+[Aplib](https://github.com/team-zomsa/aplib.net) is a C# library that allows you to create automated playtests for your games with ease.
+Aplib is driven by the Belief-Desire-Intention (BDI) model, a widely used framework in artificial intelligence for agent-based systems.
+That sounds intimidating, but don't worry; you'll have your first aplib test running in no time!
 
-Now we set up a test assembly and our first test script!
+> [!IMPORTANT]
+> You need to have Unity installed to follow along with this guide.
 
-1. Head to [the repository of our Unity Package for aplib](https://github.com/team-zomsa/Aplib-Unity-Package) and follow the instructions there to install aplib.net within your Unity project, if you have not done so yet.
-2. Then, open the Unity Test Runner window (Window > General > Test Runner), and open the PlayMode tests tab. Click on the big button asking you to create a new assembly folder for the tests.
-3. To create a new test, right-click on the tests folder you just created, and click on Create > Testing > Test-script. Now, this will import a test template. We will adjust this template. You can also create a new test script by opening the tests folder and rightclicking outside the asmdef file and creating a test script, or by clicking the plus button.
-4. Replace the contents of the test script we just created with the following:
+### 1. Open a Unity project
+
+Open a Unity project that you would like to write aplib tests for, or create an empty project if you just want to learn aplib.
+
+### 2. Install the Unity Package
+
+Head to [the repository of our Unity Package for aplib](https://github.com/team-zomsa/Aplib-Unity-Package) and follow the instructions there to install the Unity Package for aplib within your Unity project.
+
+### 3. Set up a test assembly
+
+To be able to run our tests, we need to create a test assembly. Open the Unity Test Runner window (`Window > General > Test Runner`), and open the `PlayMode` tab.
+Click on the big button asking you to create a new assembly folder for the tests.
+
+## Done!
+
+Your project is now set up to create aplib tests! Next, let's create one:
+
+---
+
+# How to create an aplib test?
+
+To create a new test, right-click on the tests folder you just created, and click on `Create > Testing > Test-script`. Now, this will import a test template. In a second, we will adjust this template. You can also create a new test script by opening the tests folder and right-clicking outside the asmdef file and creating a test script, or by clicking the plus button.
+
+
+## Let's write a simple test!
+
+### 1. Create a test script as described above
+
+### 2. Create a scene for the playtest
+
+Before we write our first aplib test, we set up a Unity scene that we can run the test on, and add it to the build settings so that we can open it from our test script.
+
+1. Create a scene called `FirstTestScene`.
+2. Open `FirstTestScene`.
+3. Click `File → Build Settings` (or press ctrl + shift + b) to open the build settings of your project.
+4. Click `Add Open Scenes` to add your scene to the build settings.
+
+### 3. Set up the scene
+
+We add a few game objects to the newly created scene so that we can write a test for them and visualize our test.
+
+1. Create a cube by right-clicking the scene hierarchy and clicking `3D Object → Cube`. Rename this GameObject to `Player`.
+2. Create a sphere by right-clicking the scene hierarchy and clicking `3D Object → Sphere`. Rename this GameObject to `Target`.
+3. Remove the `SphereCollider` component from the `Target` GameObject.
+4. Move the `Target` GameObject away from the `Player` GameObject, such that they are still within the camera view.
+
+### 4. Write your first aplib test!
+Replace the contents of the test script you just created with the following:
 
 ```csharp
 using Aplib.Core;
@@ -122,12 +168,23 @@ public void SetUp()
 
 And you are done! You can now run the test in the test runner window you opened earlier, and it should succeed. If it does not succeed, make sure you have not forgotten the BeliefSet and SetUp, and also make sure you added the scene to the build settings!
 
-## What you just did
+## Let's create a more complex aplib test!
 
-To read upon what you just did, please read the [Quickstart Guide - Follow-up](https://github.com/team-zomsa/aplib.net/wiki/Quick-Start-Guide-%E2%80%90-Follow%E2%80%90Up).
+Now that you've created your first aplib test, you're ready for the big work! In our tanks tutorial below, you will create an aplib test for a _real_ game!
 
-# A sample project
+---
 
-Aplib is twofold: the project itself, and a Unity demo game. The demo serves as an example on how to implement aplib in your Unity game. The demo can be found in our [aplib.net-demo](https://github.com/team-zomsa/aplib.net-demo) repository. It also provides an implementation of the framework into Unity. You can use this game to test the functionality of the agent, or use it as a practice environment to write and run your own aplib tests.
+# Let's write a more complex aplib test!
 
-If you would like to delve deeper into the demo game, please refer to the [Quickstart Guide - Follow-up](https://github.com/team-zomsa/aplib.net/wiki/Quick-Start-Guide-%E2%80%90-Follow%E2%80%90Up) and the demo repository.
+You created your first aplib test! Now let's create a slightly more complex aplib test in a real game!
+
+### 1. Clone the example project repository
+
+You can find the example game [here](https://github.com/team-zomsa/usability-example-game), it is based on Unity's Tanks! Tutorial example game.
+
+### 2. Open the test script
+You can find this in the Tests folder.
+
+### 3. Follow the instructions in the test script
+
+Fill in the blanks to complete the aplib test for the example game. You can run the tests frequently to see if it works!

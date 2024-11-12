@@ -24,7 +24,7 @@ Click on the big button asking you to create a new assembly folder for the tests
 
 Now, select the assembly definition file within this newly created folder, and look at the inspector menu, you will want to do two things here:
 1. Under Assembly Definition References, click the plus icon and add `team-zomsa.aplib-unity`.
-2. Under Aseembly References, click the plus icon and add `Aplib.Core.dll`.
+2. Under Assembly References, click the plus icon and add `Aplib.Core.dll`.
 
 ## Done!
 

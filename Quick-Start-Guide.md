@@ -22,6 +22,10 @@ Head to [the repository of our Unity Package for aplib](https://github.com/team-
 To be able to run our tests, we need to create a test assembly. Open the Unity Test Runner window (`Window > General > Test Runner`), and open the `PlayMode` tab.
 Click on the big button asking you to create a new assembly folder for the tests.
 
+Now, select the assembly definition file within this newly created folder, and look at the inspector menu, you will want to do two things here:
+1. Under Assembly Definition References, click the plus icon and add `team-zomsa.aplib-unity`.
+2. Under Aseembly References, click the plus icon and add `Aplib.Core.dll`.
+
 ## Done!
 
 Your project is now set up to create aplib tests! Next, let's create one:
